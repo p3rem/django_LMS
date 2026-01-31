@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="text-align: center; padding: 4rem 0;">
+    <h1>Welcome {{ email }}</h1>
+    <p style="font-size: 1.25rem; color: #64748b; max-width: 600px; margin: 0 auto;">
+        Streamline your educational institution's operations with our comprehensive management solution.
+    </p>
+
+    <div style="margin-top: 3rem;">
+        <img src="{% static 'college-management-software-features.jpg' %}" alt="College Management System Features"
+            class="hero-image">
+    </div>
+
+{% endblock %}

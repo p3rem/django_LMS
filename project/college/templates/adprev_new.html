@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <h2>Admin Privileges Management</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Privilege Level</th>
+                <th>Can Manage Students</th>
+                <th>Can Manage Admins</th>
+                <th>Can Manage About Us</th>
+                <th>Can Manage Contacts</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for admin_item in admins %}
+            <tr>
+                <td>{{ admin_item.aname }}</td>
+                <td>{{ admin_item.aemail }}</td>
+                <td>{{ admin_item.get_prev_display }}</td>
+                <td>
+                    <form action="{% url 'admin_privileges' %}" method="get">
+                        <input type="hidden" name="admin_id" value="{{ admin_item.id }}">
+                        <input type="checkbox" name="can_manage_students" {% if admin_item.can_manage_students %}checked{% endif %} onchange="this.form.submit()">
+                    </form>
+                </td>
+                <td>
+                    <form action="{% url 'admin_privileges' %}" method="get">
+                        <input type="hidden" name="admin_id" value="{{ admin_item.id }}">
+                        <input type="checkbox" name="can_manage_admins" {% if admin_item.can_manage_admins %}checked{% endif %} onchange="this.form.submit()">
+                    </form>
+                </td>
+                <td>
+                    <form action="{% url 'admin_privileges' %}" method="get">
+                        <input type="hidden" name="admin_id" value="{{ admin_item.id }}">
+                        <input type="checkbox" name="can_manage_aboutus" {% if admin_item.can_manage_aboutus %}checked{% endif %} onchange="this.form.submit()">
+                    </form>
+                </td>
+                <td>
+                    <form action="{% url 'admin_privileges' %}" method="get">
+                        <input type="hidden" name="admin_id" value="{{ admin_item.id }}">
+                        <input type="checkbox" name="can_manage_contacts" {% if admin_item.can_manage_contacts %}checked{% endif %} onchange="this.form.submit()">
+                    </form>
+                </td>
+                <td>
+                    <form action="{% url 'admin_privileges' %}" method="get">
+                        <input type="hidden" name="admin_id" value="{{ admin_item.id }}">
+                        <label>Privilege:</label>
+                        <select name="privilege" onchange="this.form.submit()">
+                            <option value="subadmin" {% if admin_item.prev == 'subadmin' %}selected{% endif %}>Sub Admin</option>
+                            <option value="superadmin" {% if admin_item.prev == 'superadmin' %}selected{% endif %}>Super Admin</option>
+                        </select>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">No admins found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div>
+        <a href="{% url 'index' %}">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

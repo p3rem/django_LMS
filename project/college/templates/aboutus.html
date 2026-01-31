@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - College Management System{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+    <h1 style="margin: 0;">About Our College</h1>
+    <a href="{% url 'add_about' %}" class="btn">Add About Us Information</a>
+</div>
+
+{% if aboutusinfo %}
+{% for info in aboutusinfo %}
+<div class="card" style="margin-bottom: 2rem;">
+    <h2>{{ info.college_name }}</h2>
+    <p><strong>Established:</strong> {{ info.established_year }}</p>
+    <p><strong>Location:</strong> {{ info.location }}</p>
+
+    <div style="margin-top: 1.5rem;">
+        <h3>Our Mission</h3>
+        <p>{{ info.mission }}</p>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+        <h3>Our Vision</h3>
+        <p>{{ info.vision }}</p>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="card">
+    <p>Information about the college is currently unavailable.</p>
+    <p style="margin-top: 1rem;"><a href="{% url 'add_about' %}" class="btn">Add About Us Information</a></p>
+</div>
+{% endif %}
+
+{% endblock %}

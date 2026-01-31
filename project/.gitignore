@@ -1,0 +1,36 @@
+# =======================
+# Django / Python
+# =======================
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+
+# Django uploads / collected static
+media/
+staticfiles/
+
+# =======================
+# React / Node
+# =======================
+node_modules/
+build/
+dist/
+
+# =======================
+# Logs
+# =======================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =======================
+# OS / Editor
+# =======================
+.DS_Store
+.vscode/
+.idea/
+

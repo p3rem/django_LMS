@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Students - College Management System{% endblock %}
+
+{% block content %}
+<h1>Search Students</h1>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <form action="{% url 'search' %}" method="get" class="search-form">
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <select name="name" class="search-input" style="width: 200px;">
+                <option value="">-- Select Name --</option>
+                {% for student_name in all_names %}
+                <option value="{{ student_name }}" {% if name == student_name %}selected{% endif %}>{{ student_name }}</option>
+                {% endfor %}
+            </select>
+            <select name="dept" class="search-input" style="width: 200px;">
+                <option value="">-- Select Department --</option>
+                {% for dept_name in all_depts %}
+                <option value="{{ dept_name }}" {% if dept == dept_name %}selected{% endif %}>{{ dept_name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="search-btn">Search</button>
+        </div>
+    </form>
+</div>
+
+{% if query_made %}
+<h2>Search Results</h2>
+<div class="card">
+    {% if results %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in results %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.age }}</td>
+                <td>{{ student.dept }}</td>
+                <td>{{ student.email }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No students found matching your search criteria.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

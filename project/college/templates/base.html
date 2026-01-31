@@ -1,0 +1,49 @@
+{% load static %}
+{% load privileges %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'index' %}" class="logo">CMS</a>
+            <ul class="nav-links">
+                {% if email %}
+                <li><strong>Welcome, {{ email }}</strong></li>
+                <li><a href="/college/logout">Logout</a></li>
+                {% else %}
+                <li><a href="/college/login">Login</a></li>
+                {% endif %}
+                <li><a href="{% url 'index' %}">Home</a></li>
+
+                <li><a href="{% url 'studentinfo' %}">Students</a></li>
+                {% if current_admin|has_privilege:'aboutus' %}
+                <li><a href="{% url 'aboutusinfo' %}">About Us</a></li>
+                {% endif %}
+                {% if current_admin|has_privilege:'contacts' %}
+                <li><a href="{% url 'contactusinfo' %}">Contact</a></li>
+                {% endif %}
+                {% if current_admin|has_privilege:'admins' %}
+                <li><a href="{% url 'add_admin' %}">Add Admin</a></li>
+                {% endif %}
+
+                <li><a href="{% url 'search' %}">Search</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container content">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+
+</html>
